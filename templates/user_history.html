@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User History</title>
+</head>
+<body>
+
+<h2>{{ user }}'s Fitness History</h2>
+
+<a href="/analysis/{{ user }}" class="btn btn-primary">📊 View Analysis</a>
+<br><br>
+
+
+<table border="1">
+<tr>
+<th>Date</th>
+<th>Steps</th>
+<th>Calories</th>
+<th>HR</th>
+<th>Sleep</th>
+</tr>
+
+{% for row in data %}
+<tr>
+<td>{{ row[2] }}</td>
+<td>{{ row[3] }}</td>
+<td>{{ row[4] }}</td>
+<td>{{ row[5] }}</td>
+<td>{{ row[6] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

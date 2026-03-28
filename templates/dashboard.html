@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-dark text-white">
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">🏋️ Fitness Dashboard</h2>
+    <h4 class="text-center">Welcome, {{ session['user'] }} 👋</h4>
+    <p class="text-center">🎯 Your Daily Target: {{ goal }}</p>
+
+<br>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <a href="/add" class="btn btn-primary w-100 p-3">➕ Add Data</a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/view" class="btn btn-success w-100 p-3">📊 View Data</a>
+        </div>
+
+       
+        {% if session['user'] != 'admin' %}
+
+        <div class="col-md-4">
+            <a href="/analysis/{{ session['user'] }}" class="btn btn-warning w-100 p-3">📊 Analysis</a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/chart/{{ session['user'] }}" class="btn btn-info w-100 p-3">📈 Charts</a>
+        </div>
+
+        {% endif %}
+
+        {% if session['user'] == 'admin' %}
+
+        <div class="col-md-4">
+            <a href="/compare" class="btn btn-warning w-100 p-3">📊 Compare Users</a>
+        </div>
+
+        {% endif %}
+
+        <div class="col-md-4">
+            <a href="/report" class="btn btn-secondary w-100 p-3">📄 Report</a>
+        </div>
+
+        {% if session['user'] != 'admin' %}
+        <div class="col-md-4">
+            <a href="/info" class="btn btn-light w-100 p-3">📚 Fitness Info</a>
+        </div>
+        {% endif %}
+
+        <div class="col-md-4">
+            <a href="/suggestion" class="btn btn-light w-100 p-3">💡 Suggestions</a>
+        </div>
+
+        <div class="col-md-4">
+            <a href="/logout" class="btn btn-danger w-100 p-3">🚪 Logout</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

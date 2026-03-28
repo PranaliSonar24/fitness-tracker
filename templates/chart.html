@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Charts</title>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light text-center">
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">📊 Fitness Charts</h2>
+
+   
+    <p><b>Dates:</b> {{ dates }}</p>
+    <p><b>Steps:</b> {{ steps }}</p>
+
+    <!-- ✅ Chart Area -->
+    <!-- ✅ Multiple Charts -->
+<div class="row">
+    <div class="col-md-6">
+        <canvas id="stepsChart"></canvas>
+    </div>
+
+    <div class="col-md-6">
+        <canvas id="caloriesChart"></canvas>
+    </div>
+
+    <div class="col-md-6 mt-4">
+        <canvas id="sleepChart"></canvas>
+    </div>
+</div>
+
+    <br><br>
+    <a href="/dashboard" class="btn btn-dark">Back</a>
+
+</div>
+
+<script>
+const labels = {{ dates|tojson }};
+const steps = {{ steps|tojson }};
+const calories = {{ calories|tojson }};
+const sleep = {{ sleep|tojson }};
+
+const data = {
+    labels: labels,
+    datasets: [
+        {
+            label: 'Steps',
+            data: steps,
+            borderWidth: 2
+        },
+        {
+            label: 'Calories',
+            data: calories,
+            borderWidth: 2
+        },
+        {
+            label: 'Sleep',
+            data: sleep,
+            borderWidth: 2
+        }
+    ]
+};
+
+// Steps Chart
+new Chart(document.getElementById("stepsChart"), {
+    type: 'line',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Steps',
+            data: steps,
+            borderWidth: 2
+        }]
+    }
+});
+
+// Calories Chart
+new Chart(document.getElementById("caloriesChart"), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Calories',
+            data: calories,
+            borderWidth: 2
+        }]
+    }
+});
+
+// Sleep Chart
+new Chart(document.getElementById("sleepChart"), {
+    type: 'line',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Sleep',
+            data: sleep,
+            borderWidth: 2
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

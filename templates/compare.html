@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Comparison</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<h2>User Comparison</h2>
+
+<canvas id="compareChart"></canvas>
+
+<script>
+const users = {{ users|tojson }};
+const steps = {{ steps|tojson }};
+
+new Chart(document.getElementById("compareChart"), {
+    type: 'bar',
+    data: {
+        labels: users,
+        datasets: [{
+            label: 'Average Steps',
+            data: steps
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

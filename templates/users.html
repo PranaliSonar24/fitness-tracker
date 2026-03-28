@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Users</title>
+</head>
+<body>
+
+<h2>Users List</h2>
+
+<table border="1">
+<tr>
+    <th>Username</th>
+    <th>Action</th>
+</tr>
+
+{% for user in data %}
+<tr>
+    <td>{{ user[0] }}</td>
+    <td>
+        <a href="/user/{{ user[0] }}">View History</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
