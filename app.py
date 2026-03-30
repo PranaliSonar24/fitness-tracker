@@ -179,6 +179,8 @@ def add():
             suggestions=suggestions
         )
 
+    return render_template("add.html")
+
 
 
 # -------------------------
